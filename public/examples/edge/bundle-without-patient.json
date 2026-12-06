@@ -1,0 +1,19 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Condition",
+        "id": "x",
+        "code": {
+          "text": "Orphan condition"
+        }
+      }
+    },
+    {
+      "resource": "not a resource"
+    },
+    {}
+  ]
+}

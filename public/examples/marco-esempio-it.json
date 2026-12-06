@@ -1,0 +1,301 @@
+{
+  "resourceType": "Bundle",
+  "type": "document",
+  "timestamp": "2026-03-14T09:30:00+01:00",
+  "identifier": {
+    "system": "urn:ietf:rfc:3986",
+    "value": "urn:uuid:00000000-0000-4000-8000-0000000000aa"
+  },
+  "entry": [
+    {
+      "fullUrl": "https://example.org/fhir/MedicationRequest/mr1",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "mr1",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "text": "Salbutamolo spray 100 µg",
+          "coding": [
+            {
+              "system": "http://www.whocc.no/atc",
+              "code": "R03AC02"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/p1"
+        },
+        "dosageInstruction": [
+          {
+            "text": "2 spruzzi al bisogno",
+            "asNeededBoolean": true,
+            "route": {
+              "text": "per inalazione",
+              "coding": []
+            },
+            "doseAndRate": [
+              {
+                "doseQuantity": {
+                  "value": 2,
+                  "unit": "spruzzi"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Condition/c1",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "c1",
+        "clinicalStatus": {
+          "text": "attivo",
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "code": {
+          "text": "Asma bronchiale",
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "195967001",
+              "display": "Asthma"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/p1"
+        },
+        "onsetDateTime": "1985-01-01"
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/AllergyIntolerance/al1",
+      "resource": {
+        "resourceType": "AllergyIntolerance",
+        "id": "al1",
+        "clinicalStatus": {
+          "text": "attivo",
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "type": "allergy",
+        "category": [
+          "environment"
+        ],
+        "criticality": "high",
+        "code": {
+          "text": "Veleno di api",
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "288328004",
+              "display": "Bee venom"
+            }
+          ]
+        },
+        "patient": {
+          "reference": "Patient/p1"
+        },
+        "reaction": [
+          {
+            "manifestation": [
+              {
+                "text": "Shock anafilattico",
+                "coding": []
+              }
+            ],
+            "severity": "severe"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/RelatedPerson/rp1",
+      "resource": {
+        "resourceType": "RelatedPerson",
+        "id": "rp1",
+        "patient": {
+          "reference": "Patient/p1"
+        },
+        "relationship": [
+          {
+            "text": "Moglie",
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+                "code": "WIFE"
+              }
+            ]
+          }
+        ],
+        "name": [
+          {
+            "use": "official",
+            "family": "Esempio",
+            "given": [
+              "Giulia"
+            ]
+          }
+        ],
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "+41 91 555 04 04",
+            "use": "mobile"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "https://example.org/fhir/Patient/p1",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "p1",
+        "name": [
+          {
+            "use": "official",
+            "family": "Esempio",
+            "given": [
+              "Marco"
+            ]
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1973-11-02",
+        "address": [
+          {
+            "line": [
+              "Via Esempio 3"
+            ],
+            "city": "Lugano",
+            "postalCode": "6900",
+            "country": "CH"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-8000-00000000c0de",
+      "resource": {
+        "resourceType": "Composition",
+        "id": "composition",
+        "status": "final",
+        "language": "it-CH",
+        "type": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "60591-5"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/p1"
+        },
+        "date": "2026-03-14T09:30:00+01:00",
+        "author": [],
+        "title": "Scheda di emergenza – Marco Esempio",
+        "section": [
+          {
+            "title": "Problemi e diagnosi",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "11450-4"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "Condition/c1"
+              },
+              {
+                "reference": "Condition/does-not-exist"
+              }
+            ]
+          },
+          {
+            "title": "Farmaci",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "10160-0"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "MedicationRequest/mr1"
+              },
+              {
+                "reference": "MedicationStatement/also-missing"
+              }
+            ]
+          },
+          {
+            "title": "Allergie e intolleranze",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "48765-2"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "AllergyIntolerance/al1"
+              }
+            ]
+          },
+          {
+            "title": "Contatti di emergenza",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "56864-2"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "RelatedPerson/rp1"
+              }
+            ]
+          },
+          {
+            "title": "Vaccinazioni",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "11369-6"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "Immunization/missing-1"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

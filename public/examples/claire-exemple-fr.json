@@ -1,0 +1,308 @@
+{
+  "resourceType": "Bundle",
+  "type": "document",
+  "timestamp": "2026-03-14T09:30:00+01:00",
+  "identifier": {
+    "system": "urn:ietf:rfc:3986",
+    "value": "urn:uuid:00000000-0000-4000-8000-0000000000aa"
+  },
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-8000-00000000c0de",
+      "resource": {
+        "resourceType": "Composition",
+        "id": "composition",
+        "status": "final",
+        "language": "fr-CH",
+        "type": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "60591-5"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000000000001"
+        },
+        "date": "2026-03-14T09:30:00+01:00",
+        "author": [],
+        "title": "Dossier d'urgence – Claire Exemple",
+        "section": [
+          {
+            "title": "Contacts d'urgence",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "56864-2"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "urn:uuid:00000000-0000-4000-8000-000000000002"
+              }
+            ]
+          },
+          {
+            "title": "Allergies et intolérances",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "48765-2"
+                }
+              ]
+            },
+            "emptyReason": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/list-empty-reason",
+                  "code": "nilknown"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Problèmes et diagnostics",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "11450-4"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "urn:uuid:00000000-0000-4000-8000-000000000003"
+              }
+            ]
+          },
+          {
+            "title": "Médication",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "10160-0"
+                }
+              ]
+            },
+            "emptyReason": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/list-empty-reason",
+                  "code": "unavailable"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Statut de réanimation",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "100822-6"
+                }
+              ]
+            },
+            "emptyReason": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/list-empty-reason",
+                  "code": "notasked"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Risques pour le personnel",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "46467-7"
+                }
+              ]
+            },
+            "emptyReason": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/list-empty-reason",
+                  "code": "withheld"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Dispositifs implantés",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "46264-8"
+                }
+              ]
+            },
+            "emptyReason": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/list-empty-reason",
+                  "code": "nilknown"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Antécédents chirurgicaux",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "47519-4"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Problèmes (sans valeur)",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "11348-0"
+                }
+              ]
+            },
+            "entry": [
+              {
+                "reference": "urn:uuid:00000000-0000-4000-8000-000000000004"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-8000-000000000001",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "p1",
+        "name": [
+          {
+            "use": "official",
+            "family": "Exemple",
+            "given": [
+              "Claire"
+            ]
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1991-09-30",
+        "address": [
+          {
+            "line": [
+              "Rue de l'Exemple 5"
+            ],
+            "city": "Lausanne",
+            "postalCode": "1003",
+            "country": "CH"
+          }
+        ],
+        "communication": [
+          {
+            "language": {
+              "text": "Français",
+              "coding": [
+                {
+                  "system": "urn:ietf:bcp:47",
+                  "code": "fr"
+                }
+              ]
+            },
+            "preferred": true
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-8000-000000000002",
+      "resource": {
+        "resourceType": "RelatedPerson",
+        "id": "rp1",
+        "patient": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000000000001"
+        },
+        "relationship": [
+          {
+            "text": "Mère",
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+                "code": "MTH"
+              }
+            ]
+          }
+        ],
+        "name": [
+          {
+            "use": "official",
+            "family": "Exemple",
+            "given": [
+              "Odile"
+            ]
+          }
+        ],
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "+41 21 555 03 03",
+            "use": "mobile"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-8000-000000000003",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "c0",
+        "code": {
+          "text": "Aucun problème connu",
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "160245001",
+              "display": "No current problems or disability"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000000000001"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-8000-000000000004",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "c9",
+        "code": {
+          "text": "Données non disponibles",
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/data-absent-reason",
+              "valueCode": "unknown"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000000000001"
+        }
+      }
+    }
+  ]
+}
