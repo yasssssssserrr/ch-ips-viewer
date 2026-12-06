@@ -77,7 +77,7 @@ Standalone launch uses the same path with the values from the Server page. An op
 
 ## Decisions
 
-- **Structural parse only.** The viewer does not validate profiles; the UI and README say so. Profile validation is a roadmap item.
+- **Structural parse only, validation by delegation.** The viewer does not validate profiles; the UI and README say so. `src/validation/client.ts` can send the loaded Bundle to a separately run validator, but only after the user enters its URL and clicks Validate. The report is shown as received and never changes the summary.
 - **No narrative rendering.** `text.div` XHTML is never inserted into the page, which removes a whole XSS class. Attachment URLs are limited to http(s).
 - **No inference.** Nothing is computed, translated or completed. Clinical terms come from `designation`/translation extensions in the data, otherwise the original text; codes are always shown.
 - **HashRouter.** The app is served from a static host and from `redirect_uri` paths without server-side routing.

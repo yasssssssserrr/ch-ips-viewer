@@ -59,3 +59,21 @@ test("connect page validates the configuration and keeps it", async ({ page }) =
   await page.reload();
   await expect(page.getByTestId("base-url")).toHaveValue("https://example.org/fhir");
 });
+
+test("optional validator: nothing is sent until the user clicks, then the report is shown", async ({ page }) => {
+  let posted = 0;
+  await page.route("http://validator.test/api/validate", async (route) => {
+    posted += 1;
+    await route.fulfill({
+      status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*" },
+      body: JSON.stringify({ valid: false, counts: { error: 1 }, profiles: ["http://fhir.ch/ig/ch-ips"], issues: [{ severity: "error", message: "Patient.name missing", entry: 1 }] }),
+    });
+  });
+  await page.getByTestId("example-hanna").click();
+  await expect(page.getByTestId("validation")).toBeVisible();
+  expect(posted).toBe(0);
+  await page.getByLabel("Validator URL").fill("http://validator.test");
+  await page.getByRole("button", { name: "Validate" }).click();
+  await expect(page.getByTestId("validation-report")).toContainText("Patient.name missing");
+  expect(posted).toBe(1);
+});

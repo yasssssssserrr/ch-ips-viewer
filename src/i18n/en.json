@@ -1,7 +1,21 @@
 {
-  "app": { "name": "Patient Summary Viewer", "short": "CH EMR / CH IPS" },
-  "nav": { "viewer": "Summary", "connect": "Server", "about": "About", "skip": "Skip to content", "sections": "Sections" },
-  "header": { "language": "Language", "patientId": "Patient", "refresh": "Refresh", "refreshing": "Refreshing…" },
+  "app": {
+    "name": "Patient Summary Viewer",
+    "short": "CH EMR / CH IPS"
+  },
+  "nav": {
+    "viewer": "Summary",
+    "connect": "Server",
+    "about": "About",
+    "skip": "Skip to content",
+    "sections": "Sections"
+  },
+  "header": {
+    "language": "Language",
+    "patientId": "Patient",
+    "refresh": "Refresh",
+    "refreshing": "Refreshing…"
+  },
   "source": {
     "none": "No data loaded",
     "example": "Example data (synthetic)",
@@ -32,12 +46,30 @@
     "cleared": "The previous patient was cleared from this page."
   },
   "examples": {
-    "hanna": { "title": "Hanna Beispiel (DE)", "desc": "Full emergency record with translated terms" },
-    "claire": { "title": "Claire Exemple (FR)", "desc": "Explicit “none known” versus unknown versus missing sections" },
-    "marco": { "title": "Marco Esempio (IT)", "desc": "Shuffled entries, relative references, dangling references" },
-    "sam": { "title": "Sam Example (EN)", "desc": "No Composition: plain resources, as a server returns them" },
-    "notFhir": { "title": "Not FHIR", "desc": "Valid JSON that is not a Bundle" },
-    "noPatient": { "title": "Bundle without a patient", "desc": "Junk entries and an orphan resource" }
+    "hanna": {
+      "title": "Hanna Beispiel (DE)",
+      "desc": "Full emergency record with translated terms"
+    },
+    "claire": {
+      "title": "Claire Exemple (FR)",
+      "desc": "Explicit “none known” versus unknown versus missing sections"
+    },
+    "marco": {
+      "title": "Marco Esempio (IT)",
+      "desc": "Shuffled entries, relative references, dangling references"
+    },
+    "sam": {
+      "title": "Sam Example (EN)",
+      "desc": "No Composition: plain resources, as a server returns them"
+    },
+    "notFhir": {
+      "title": "Not FHIR",
+      "desc": "Valid JSON that is not a Bundle"
+    },
+    "noPatient": {
+      "title": "Bundle without a patient",
+      "desc": "Junk entries and an orphan resource"
+    }
   },
   "errors": {
     "invalidJson": "This file is not valid JSON.",
@@ -186,20 +218,68 @@
   },
   "timing": {
     "times": "{{count}}× / {{period}}",
-    "when": { "MORN": "morning", "NOON": "noon", "AFT": "afternoon", "EVE": "evening", "NIGHT": "night", "HS": "at bedtime", "WAKE": "on waking", "AC": "before meals", "PC": "after meals" },
-    "unit": { "s": "s", "min": "min", "h": "h", "d": "day(s)", "wk": "week(s)", "mo": "month(s)", "a": "year(s)" }
+    "when": {
+      "MORN": "morning",
+      "NOON": "noon",
+      "AFT": "afternoon",
+      "EVE": "evening",
+      "NIGHT": "night",
+      "HS": "at bedtime",
+      "WAKE": "on waking",
+      "AC": "before meals",
+      "PC": "after meals"
+    },
+    "unit": {
+      "s": "s",
+      "min": "min",
+      "h": "h",
+      "d": "day(s)",
+      "wk": "week(s)",
+      "mo": "month(s)",
+      "a": "year(s)"
+    }
   },
   "enum": {
-    "male": "male", "female": "female", "other": "other", "unknown": "unknown",
-    "high": "high", "low": "low", "unable-to-assess": "unable to assess",
-    "mild": "mild", "moderate": "moderate", "severe": "severe",
-    "allergy": "allergy", "intolerance": "intolerance",
-    "food": "food", "medication": "medication", "environment": "environment", "biologic": "biologic",
-    "active": "active", "inactive": "inactive", "resolved": "resolved", "remission": "in remission", "recurrence": "recurrence", "relapse": "relapse",
-    "completed": "completed", "stopped": "stopped", "on-hold": "on hold", "intended": "intended", "not-taken": "not taken", "entered-in-error": "entered in error",
-    "confirmed": "confirmed", "unconfirmed": "unconfirmed", "provisional": "provisional", "refuted": "refuted",
-    "current": "current", "superseded": "superseded", "final": "final", "preliminary": "preliminary",
-    "draft": "draft", "cancelled": "cancelled", "not-done": "not done", "in-progress": "in progress"
+    "male": "male",
+    "female": "female",
+    "other": "other",
+    "unknown": "unknown",
+    "high": "high",
+    "low": "low",
+    "unable-to-assess": "unable to assess",
+    "mild": "mild",
+    "moderate": "moderate",
+    "severe": "severe",
+    "allergy": "allergy",
+    "intolerance": "intolerance",
+    "food": "food",
+    "medication": "medication",
+    "environment": "environment",
+    "biologic": "biologic",
+    "active": "active",
+    "inactive": "inactive",
+    "resolved": "resolved",
+    "remission": "in remission",
+    "recurrence": "recurrence",
+    "relapse": "relapse",
+    "completed": "completed",
+    "stopped": "stopped",
+    "on-hold": "on hold",
+    "intended": "intended",
+    "not-taken": "not taken",
+    "entered-in-error": "entered in error",
+    "confirmed": "confirmed",
+    "unconfirmed": "unconfirmed",
+    "provisional": "provisional",
+    "refuted": "refuted",
+    "current": "current",
+    "superseded": "superseded",
+    "final": "final",
+    "preliminary": "preliminary",
+    "draft": "draft",
+    "cancelled": "cancelled",
+    "not-done": "not done",
+    "in-progress": "in progress"
   },
   "connect": {
     "title": "SMART on FHIR server",
@@ -261,6 +341,34 @@
     "sources": "Specifications used",
     "emblem": "The visual design is neutral on purpose. It does not use the Swiss cross or any federal emblem."
   },
-  "footer": { "disclaimer": "Viewer for synthetic data. Not for clinical use.", "source": "Source code" },
-  "common": { "loading": "Loading…", "close": "Close", "unknown": "unknown", "original": "Original wording" }
+  "footer": {
+    "disclaimer": "Viewer for synthetic data. Not for clinical use.",
+    "source": "Source code"
+  },
+  "common": {
+    "loading": "Loading…",
+    "close": "Close",
+    "unknown": "unknown",
+    "original": "Original wording"
+  },
+  "validation": {
+    "title": "Profile validation (optional)",
+    "lead": "Sends this Bundle to a validator you run yourself and shows its report. Use synthetic data only.",
+    "url": "Validator URL",
+    "button": "Validate",
+    "running": "Validating…",
+    "valid": "No errors reported",
+    "invalid": "Errors reported",
+    "counts": "{{errors}} errors, {{warnings}} warnings, {{info}} notes",
+    "profiles": "Checked against",
+    "entry": "Entry {{n}}",
+    "more": "{{count}} more issues not shown",
+    "note": "Messages come from the validator and are not translated.",
+    "error": {
+      "invalidUrl": "Enter an http(s) address, for example http://localhost:8080.",
+      "unreachable": "The validator could not be reached. Check that it is running and allows requests from this page (CORS).",
+      "rejected": "The validator rejected the request: {{detail}}",
+      "badResponse": "The server answered, but not with a validation report."
+    }
+  }
 }

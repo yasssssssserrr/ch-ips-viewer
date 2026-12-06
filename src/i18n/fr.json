@@ -1,7 +1,21 @@
 {
-  "app": { "name": "Visionneuse de résumé patient", "short": "CH EMR / CH IPS" },
-  "nav": { "viewer": "Résumé", "connect": "Serveur", "about": "À propos", "skip": "Aller au contenu", "sections": "Sections" },
-  "header": { "language": "Langue", "patientId": "Patient", "refresh": "Actualiser", "refreshing": "Actualisation…" },
+  "app": {
+    "name": "Visionneuse de résumé patient",
+    "short": "CH EMR / CH IPS"
+  },
+  "nav": {
+    "viewer": "Résumé",
+    "connect": "Serveur",
+    "about": "À propos",
+    "skip": "Aller au contenu",
+    "sections": "Sections"
+  },
+  "header": {
+    "language": "Langue",
+    "patientId": "Patient",
+    "refresh": "Actualiser",
+    "refreshing": "Actualisation…"
+  },
   "source": {
     "none": "Aucune donnée chargée",
     "example": "Données d'exemple (synthétiques)",
@@ -32,12 +46,30 @@
     "cleared": "Le patient précédent a été effacé de cette page."
   },
   "examples": {
-    "hanna": { "title": "Hanna Beispiel (DE)", "desc": "Dossier d'urgence complet avec termes traduits" },
-    "claire": { "title": "Claire Exemple (FR)", "desc": "« Aucun connu » explicite, inconnu et sections absentes" },
-    "marco": { "title": "Marco Esempio (IT)", "desc": "Entrées dans le désordre, références relatives et sans cible" },
-    "sam": { "title": "Sam Example (EN)", "desc": "Sans Composition : ressources isolées, comme les renvoie un serveur" },
-    "notFhir": { "title": "Pas du FHIR", "desc": "JSON valide, mais pas un Bundle" },
-    "noPatient": { "title": "Bundle sans patient", "desc": "Entrées erronées et une ressource orpheline" }
+    "hanna": {
+      "title": "Hanna Beispiel (DE)",
+      "desc": "Dossier d'urgence complet avec termes traduits"
+    },
+    "claire": {
+      "title": "Claire Exemple (FR)",
+      "desc": "« Aucun connu » explicite, inconnu et sections absentes"
+    },
+    "marco": {
+      "title": "Marco Esempio (IT)",
+      "desc": "Entrées dans le désordre, références relatives et sans cible"
+    },
+    "sam": {
+      "title": "Sam Example (EN)",
+      "desc": "Sans Composition : ressources isolées, comme les renvoie un serveur"
+    },
+    "notFhir": {
+      "title": "Pas du FHIR",
+      "desc": "JSON valide, mais pas un Bundle"
+    },
+    "noPatient": {
+      "title": "Bundle sans patient",
+      "desc": "Entrées erronées et une ressource orpheline"
+    }
   },
   "errors": {
     "invalidJson": "Ce fichier n'est pas du JSON valide.",
@@ -186,20 +218,68 @@
   },
   "timing": {
     "times": "{{count}}× / {{period}}",
-    "when": { "MORN": "matin", "NOON": "midi", "AFT": "après-midi", "EVE": "soir", "NIGHT": "nuit", "HS": "au coucher", "WAKE": "au réveil", "AC": "avant les repas", "PC": "après les repas" },
-    "unit": { "s": "s", "min": "min", "h": "h", "d": "jour(s)", "wk": "semaine(s)", "mo": "mois", "a": "an(s)" }
+    "when": {
+      "MORN": "matin",
+      "NOON": "midi",
+      "AFT": "après-midi",
+      "EVE": "soir",
+      "NIGHT": "nuit",
+      "HS": "au coucher",
+      "WAKE": "au réveil",
+      "AC": "avant les repas",
+      "PC": "après les repas"
+    },
+    "unit": {
+      "s": "s",
+      "min": "min",
+      "h": "h",
+      "d": "jour(s)",
+      "wk": "semaine(s)",
+      "mo": "mois",
+      "a": "an(s)"
+    }
   },
   "enum": {
-    "male": "masculin", "female": "féminin", "other": "autre", "unknown": "inconnu",
-    "high": "élevée", "low": "faible", "unable-to-assess": "non évaluable",
-    "mild": "légère", "moderate": "modérée", "severe": "sévère",
-    "allergy": "allergie", "intolerance": "intolérance",
-    "food": "alimentaire", "medication": "médicament", "environment": "environnement", "biologic": "biologique",
-    "active": "actif", "inactive": "inactif", "resolved": "résolu", "remission": "en rémission", "recurrence": "récidive", "relapse": "rechute",
-    "completed": "terminé", "stopped": "arrêté", "on-hold": "en pause", "intended": "prévu", "not-taken": "non pris", "entered-in-error": "saisi par erreur",
-    "confirmed": "confirmé", "unconfirmed": "non confirmé", "provisional": "provisoire", "refuted": "réfuté",
-    "current": "actuel", "superseded": "remplacé", "final": "final", "preliminary": "préliminaire",
-    "draft": "brouillon", "cancelled": "annulé", "not-done": "non réalisé", "in-progress": "en cours"
+    "male": "masculin",
+    "female": "féminin",
+    "other": "autre",
+    "unknown": "inconnu",
+    "high": "élevée",
+    "low": "faible",
+    "unable-to-assess": "non évaluable",
+    "mild": "légère",
+    "moderate": "modérée",
+    "severe": "sévère",
+    "allergy": "allergie",
+    "intolerance": "intolérance",
+    "food": "alimentaire",
+    "medication": "médicament",
+    "environment": "environnement",
+    "biologic": "biologique",
+    "active": "actif",
+    "inactive": "inactif",
+    "resolved": "résolu",
+    "remission": "en rémission",
+    "recurrence": "récidive",
+    "relapse": "rechute",
+    "completed": "terminé",
+    "stopped": "arrêté",
+    "on-hold": "en pause",
+    "intended": "prévu",
+    "not-taken": "non pris",
+    "entered-in-error": "saisi par erreur",
+    "confirmed": "confirmé",
+    "unconfirmed": "non confirmé",
+    "provisional": "provisoire",
+    "refuted": "réfuté",
+    "current": "actuel",
+    "superseded": "remplacé",
+    "final": "final",
+    "preliminary": "préliminaire",
+    "draft": "brouillon",
+    "cancelled": "annulé",
+    "not-done": "non réalisé",
+    "in-progress": "en cours"
   },
   "connect": {
     "title": "Serveur SMART on FHIR",
@@ -261,6 +341,34 @@
     "sources": "Spécifications utilisées",
     "emblem": "Le graphisme est volontairement neutre. Il n'utilise ni la croix suisse ni les emblèmes de la Confédération."
   },
-  "footer": { "disclaimer": "Visionneuse pour données synthétiques. Pas d'usage clinique.", "source": "Code source" },
-  "common": { "loading": "Chargement…", "close": "Fermer", "unknown": "inconnu", "original": "Libellé d'origine" }
+  "footer": {
+    "disclaimer": "Visionneuse pour données synthétiques. Pas d'usage clinique.",
+    "source": "Code source"
+  },
+  "common": {
+    "loading": "Chargement…",
+    "close": "Fermer",
+    "unknown": "inconnu",
+    "original": "Libellé d'origine"
+  },
+  "validation": {
+    "title": "Validation des profils (facultatif)",
+    "lead": "Envoie ce Bundle à un validateur que vous exploitez vous-même et affiche son rapport. Utiliser uniquement des données synthétiques.",
+    "url": "URL du validateur",
+    "button": "Valider",
+    "running": "Validation en cours…",
+    "valid": "Aucune erreur signalée",
+    "invalid": "Erreurs signalées",
+    "counts": "{{errors}} erreurs, {{warnings}} avertissements, {{info}} remarques",
+    "profiles": "Vérifié par rapport à",
+    "entry": "Entrée {{n}}",
+    "more": "{{count}} autres messages non affichés",
+    "note": "Les messages proviennent du validateur et ne sont pas traduits.",
+    "error": {
+      "invalidUrl": "Saisissez une adresse http(s), par exemple http://localhost:8080.",
+      "unreachable": "Le validateur est injoignable. Vérifiez qu’il fonctionne et autorise les requêtes depuis cette page (CORS).",
+      "rejected": "Le validateur a refusé la requête : {{detail}}",
+      "badResponse": "Le serveur a répondu, mais pas avec un rapport de validation."
+    }
+  }
 }

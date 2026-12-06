@@ -38,7 +38,7 @@ Never point this app at real patient data.
 
 ## Scope and limits
 
-- **Structural parse, not profile validation.** The viewer reads the FHIR structure and shows what is there. It does not check the data against CH EMR, CH IPS or any other profile. Profile validation is a roadmap item; the sibling project `fhir-isik-mii-validator` is the intended starting point.
+- **Structural parse, not profile validation.** The viewer reads the FHIR structure and shows what is there. It does not check the data against CH EMR, CH IPS or any other profile. Profile validation is optional and external: enter the URL of a [fhir-isik-mii-validator](https://github.com/yasssssssserrr/fhir-isik-mii-validator) instance under the summary and click Validate. Only then is the Bundle sent to that URL (`POST /api/validate`) and the validator's report shown, untranslated, next to the view. Swiss CH IPS and CH EMR packages in the validator are in progress; until they ship, a validator reports only the profiles it bundles.
 - **No Swiss EPR connectivity.** Connecting to the electronic patient record (EPDG, IHE profiles) is out of scope. Only FHIR R4 and SMART are supported.
 - **Synthetic data only.** The examples are hand-written and not validated against the profiles.
 - **Translations need review.** The French, Italian and German interface strings were drafted by machine and need review by native speakers before any real use.

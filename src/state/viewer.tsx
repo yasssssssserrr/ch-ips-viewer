@@ -12,6 +12,8 @@ export type Source =
 export interface ViewerState {
   status: "idle" | "loading" | "ready" | "error";
   summary?: PatientSummary;
+  /** The parsed Bundle as loaded; only sent anywhere when the user asks for profile validation. */
+  bundle?: unknown;
   source?: Source;
   /** Key under `errors.` in the translation files. */
   error?: string;
@@ -47,7 +49,7 @@ export function ViewerProvider({ children }: { children: ReactNode }) {
   const show = useCallback((text: string, source: Source) => {
     const parsed = parseBundleText(text);
     // A new patient always replaces the previous one; nothing is merged.
-    setState(parsed.ok ? { status: "ready", summary: summarize(parsed.bundle), source } : { status: "error", error: parsed.error, source });
+    setState(parsed.ok ? { status: "ready", summary: summarize(parsed.bundle), bundle: parsed.bundle, source } : { status: "error", error: parsed.error, source });
   }, []);
 
   const loadText = useCallback((text: string, name: string) => { ticket.current += 1; show(text, { kind: "upload", name }); }, [show]);
@@ -87,7 +89,7 @@ export function ViewerProvider({ children }: { children: ReactNode }) {
     try {
       const { bundle, failedTypes } = await fetchPatientBundle(conn);
       if (mine !== ticket.current) return;
-      setState({ status: "ready", source, summary: markFailedTypes(summarize(bundle), failedTypes) });
+      setState({ status: "ready", source, bundle, summary: markFailedTypes(summarize(bundle), failedTypes) });
     } catch (e) {
       if (mine !== ticket.current) return;
       setState({ status: "error", error: "fetchFailed", errorMessage: e instanceof Error ? e.message : String(e), source });
