@@ -26,7 +26,6 @@
           "reference": "urn:uuid:00000000-0000-4000-8000-000000000001"
         },
         "date": "2026-03-14T09:30:00+01:00",
-        "author": [],
         "title": "Dossier d'urgence – Claire Exemple",
         "section": [
           {
@@ -54,6 +53,10 @@
                   "code": "48765-2"
                 }
               ]
+            },
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Allergies et intolérances</div>"
             },
             "emptyReason": {
               "coding": [
@@ -90,6 +93,10 @@
                 }
               ]
             },
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Médication</div>"
+            },
             "emptyReason": {
               "coding": [
                 {
@@ -108,6 +115,10 @@
                   "code": "100822-6"
                 }
               ]
+            },
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Statut de réanimation</div>"
             },
             "emptyReason": {
               "coding": [
@@ -128,6 +139,10 @@
                 }
               ]
             },
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Risques pour le personnel</div>"
+            },
             "emptyReason": {
               "coding": [
                 {
@@ -147,6 +162,10 @@
                 }
               ]
             },
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Dispositifs implantés</div>"
+            },
             "emptyReason": {
               "coding": [
                 {
@@ -165,6 +184,10 @@
                   "code": "47519-4"
                 }
               ]
+            },
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Antécédents chirurgicaux</div>"
             }
           },
           {

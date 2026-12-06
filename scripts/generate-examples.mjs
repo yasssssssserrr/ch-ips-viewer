@@ -12,7 +12,7 @@ const TRANSLATION = "http://hl7.org/fhir/StructureDefinition/translation";
 const LIST_EMPTY = "http://terminology.hl7.org/CodeSystem/list-empty-reason";
 
 const ext = (tr) => ({ extension: Object.entries(tr).map(([lang, content]) => ({ url: TRANSLATION, extension: [{ url: "lang", valueCode: lang }, { url: "content", valueString: content }] })) });
-const cc = (text, codings = [], tr) => ({ text, coding: codings.map(([system, code, display]) => ({ system, code, ...(display ? { display } : {}) })), ...(tr ? { _text: ext(tr) } : {}) });
+const cc = (text, codings = [], tr) => ({ text, ...(codings.length ? { coding: codings.map(([system, code, display]) => ({ system, code, ...(display ? { display } : {}) })) } : {}), ...(tr ? { _text: ext(tr) } : {}) });
 const name = (family, ...given) => [{ use: "official", family, given }];
 const phone = (value) => [{ system: "phone", value, use: "mobile" }];
 
@@ -31,10 +31,10 @@ function bundle(title, lang, build) {
   const sections = body.sections.map(({ title: t, loinc, refs = [], emptyReason }) => ({
     title: t,
     code: { coding: [{ system: LOINC, code: loinc }] },
-    ...(refs.length ? { entry: refs } : {}),
+    ...(refs.length ? { entry: refs } : { text: { status: "generated", div: `<div xmlns="http://www.w3.org/1999/xhtml">${t}</div>` } }),
     ...(emptyReason ? { emptyReason: { coding: [{ system: LIST_EMPTY, code: emptyReason }] } } : {}),
   }));
-  const composition = { resourceType: "Composition", id: "composition", status: "final", language: lang, type: { coding: [{ system: LOINC, code: "60591-5" }] }, subject: body.patient, date: "2026-03-14T09:30:00+01:00", author: body.author ?? [], title, section: sections };
+  const composition = { resourceType: "Composition", id: "composition", status: "final", language: lang, type: { coding: [{ system: LOINC, code: "60591-5" }] }, subject: body.patient, date: "2026-03-14T09:30:00+01:00", ...(body.author?.length ? { author: body.author } : {}), title, section: sections };
   const compositionEntry = { fullUrl: "urn:uuid:00000000-0000-4000-8000-00000000c0de", resource: composition };
   const order = body.order ?? ((e) => [compositionEntry, ...e]);
   return { resourceType: "Bundle", type: "document", timestamp: "2026-03-14T09:30:00+01:00", identifier: { system: "urn:ietf:rfc:3986", value: "urn:uuid:00000000-0000-4000-8000-0000000000aa" }, entry: order(entries, compositionEntry) };
@@ -73,8 +73,8 @@ write("hanna-beispiel-de.json", bundle("Elektronischer Notfallpass – Hanna Bei
   const dus = add({ resourceType: "DeviceUseStatement", id: "dus1", status: "active", subject: patient, device: dev, timingDateTime: "2020-02-18", bodySite: cc("Herz", [[SCT, "80891009", "Heart structure"]], { fr: "Cœur", it: "Cuore", en: "Heart" }) });
   const resus = add({ resourceType: "Observation", id: "o1", status: "final", code: cc("Reanimationsstatus", [[SCT, "304251008", "Resuscitation"]]), subject: patient, effectiveDateTime: "2026-01-15", valueCodeableConcept: cc("Reanimation erwünscht", [[SCT, "304252001", "Resuscitate"]], { fr: "Réanimation souhaitée", it: "Rianimazione desiderata", en: "Resuscitation wanted" }) });
   const flag = add({ resourceType: "Flag", id: "f1", meta: { profile: ["http://fhir.ch/ig/ch-emr/StructureDefinition/ch-emr-flag-risk-to-healthcare-personnel"] }, status: "active", code: cc("Nadelstichrisiko: Insulin-Pen im Gepäck", [], { fr: "Risque de piqûre : stylo à insuline dans les bagages", it: "Rischio di puntura: penna per insulina nel bagaglio", en: "Needle-stick risk: insulin pen in luggage" }), subject: patient });
-  const pv = add({ resourceType: "DocumentReference", id: "dr1", meta: { profile: ["http://fhir.ch/ig/ch-emr/StructureDefinition/ch-emr-documentreference-advance-directive"] }, status: "current", type: cc("Patientenverfügung", [], { fr: "Directives anticipées", it: "Direttive anticipate", en: "Advance directive" }), subject: patient, date: "2024-01-10", description: "Patientenverfügung, Original beim Hausarzt hinterlegt", content: [{ attachment: { contentType: "application/pdf", url: "https://example.org/documents/patientenverfuegung.pdf" } }] });
-  const ausweis = add({ resourceType: "DocumentReference", id: "dr2", status: "current", type: cc("Schrittmacherausweis", [], { fr: "Carte de porteur de stimulateur", it: "Tessera del pacemaker", en: "Pacemaker ID card" }), subject: patient, date: "2020-02-18", description: "Schrittmacherausweis", content: [{ attachment: { contentType: "application/pdf", url: "javascript:alert(1)" } }] });
+  const pv = add({ resourceType: "DocumentReference", id: "dr1", meta: { profile: ["http://fhir.ch/ig/ch-emr/StructureDefinition/ch-emr-documentreference-advance-directive"] }, status: "current", type: cc("Patientenverfügung", [], { fr: "Directives anticipées", it: "Direttive anticipate", en: "Advance directive" }), subject: patient, date: "2024-01-10T00:00:00+01:00", description: "Patientenverfügung, Original beim Hausarzt hinterlegt", content: [{ attachment: { contentType: "application/pdf", url: "https://example.org/documents/patientenverfuegung.pdf" } }] });
+  const ausweis = add({ resourceType: "DocumentReference", id: "dr2", status: "current", type: cc("Schrittmacherausweis", [], { fr: "Carte de porteur de stimulateur", it: "Tessera del pacemaker", en: "Pacemaker ID card" }), subject: patient, date: "2020-02-18T00:00:00+01:00", description: "Schrittmacherausweis", content: [{ attachment: { contentType: "application/pdf", url: "javascript:alert(1)" } }] });
   const fs = add({ resourceType: "Observation", id: "o2", status: "final", code: cc("Mobilität", [], { fr: "Mobilité", it: "Mobilità", en: "Mobility" }), subject: patient, effectiveDateTime: "2026-01-15", valueString: "Gehstock, selbständig im Alltag" });
   const phys = add({ resourceType: "Observation", id: "o3", status: "final", code: cc("Schwerhörigkeit beidseits", [], { fr: "Surdité bilatérale", it: "Ipoacusia bilaterale", en: "Bilateral hearing loss" }), subject: patient, effectiveDateTime: "2023-03-01" });
   return {

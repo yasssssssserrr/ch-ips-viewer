@@ -294,6 +294,10 @@
                 }
               ]
             },
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Kognitive Beeinträchtigungen</div>"
+            },
             "emptyReason": {
               "coding": [
                 {
@@ -328,6 +332,10 @@
                   "code": "10162-6"
                 }
               ]
+            },
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Schwangerschaft</div>"
             },
             "emptyReason": {
               "coding": [
@@ -416,7 +424,6 @@
         "code": [
           {
             "text": "Hausarzt",
-            "coding": [],
             "_text": {
               "extension": [
                 {
@@ -859,8 +866,7 @@
           {
             "manifestation": [
               {
-                "text": "Hautausschlag",
-                "coding": []
+                "text": "Hautausschlag"
               }
             ],
             "severity": "mild"
@@ -1219,7 +1225,6 @@
         },
         "form": {
           "text": "Tablette",
-          "coding": [],
           "_text": {
             "extension": [
               {
@@ -1267,8 +1272,7 @@
         "ingredient": [
           {
             "itemCodeableConcept": {
-              "text": "Metformin 1000 mg",
-              "coding": []
+              "text": "Metformin 1000 mg"
             },
             "strength": {
               "numerator": {
@@ -1300,7 +1304,6 @@
         },
         "form": {
           "text": "Tablette",
-          "coding": [],
           "_text": {
             "extension": [
               {
@@ -1348,8 +1351,7 @@
         "ingredient": [
           {
             "itemCodeableConcept": {
-              "text": "Acenocoumarol 3 mg",
-              "coding": []
+              "text": "Acenocoumarol 3 mg"
             },
             "strength": {
               "numerator": {
@@ -1381,7 +1383,6 @@
         },
         "form": {
           "text": "Tablette",
-          "coding": [],
           "_text": {
             "extension": [
               {
@@ -1429,8 +1430,7 @@
         "ingredient": [
           {
             "itemCodeableConcept": {
-              "text": "Ramipril 5 mg",
-              "coding": []
+              "text": "Ramipril 5 mg"
             },
             "strength": {
               "numerator": {
@@ -1464,7 +1464,6 @@
         "reasonCode": [
           {
             "text": "Diabetes",
-            "coding": [],
             "_text": {
               "extension": [
                 {
@@ -1522,7 +1521,6 @@
             },
             "route": {
               "text": "peroral",
-              "coding": [],
               "_text": {
                 "extension": [
                   {
@@ -1586,8 +1584,7 @@
               }
             },
             "route": {
-              "text": "peroral",
-              "coding": []
+              "text": "peroral"
             },
             "doseAndRate": [
               {
@@ -1618,8 +1615,7 @@
         },
         "reasonCode": [
           {
-            "text": "Schlaganfallprophylaxe bei Vorhofflimmern",
-            "coding": []
+            "text": "Schlaganfallprophylaxe bei Vorhofflimmern"
           }
         ],
         "dosage": [
@@ -1633,8 +1629,7 @@
               }
             },
             "route": {
-              "text": "peroral",
-              "coding": []
+              "text": "peroral"
             },
             "doseAndRate": [
               {
@@ -1674,8 +1669,7 @@
               }
             },
             "route": {
-              "text": "peroral",
-              "coding": []
+              "text": "peroral"
             },
             "doseAndRate": [
               {
@@ -2258,7 +2252,6 @@
         "status": "active",
         "code": {
           "text": "Nadelstichrisiko: Insulin-Pen im Gepäck",
-          "coding": [],
           "_text": {
             "extension": [
               {
@@ -2321,7 +2314,6 @@
         "status": "current",
         "type": {
           "text": "Patientenverfügung",
-          "coding": [],
           "_text": {
             "extension": [
               {
@@ -2369,7 +2361,7 @@
         "subject": {
           "reference": "urn:uuid:00000000-0000-4000-8000-000000000001"
         },
-        "date": "2024-01-10",
+        "date": "2024-01-10T00:00:00+01:00",
         "description": "Patientenverfügung, Original beim Hausarzt hinterlegt",
         "content": [
           {
@@ -2389,7 +2381,6 @@
         "status": "current",
         "type": {
           "text": "Schrittmacherausweis",
-          "coding": [],
           "_text": {
             "extension": [
               {
@@ -2437,7 +2428,7 @@
         "subject": {
           "reference": "urn:uuid:00000000-0000-4000-8000-000000000001"
         },
-        "date": "2020-02-18",
+        "date": "2020-02-18T00:00:00+01:00",
         "description": "Schrittmacherausweis",
         "content": [
           {
@@ -2457,7 +2448,6 @@
         "status": "final",
         "code": {
           "text": "Mobilität",
-          "coding": [],
           "_text": {
             "extension": [
               {
@@ -2517,7 +2507,6 @@
         "status": "final",
         "code": {
           "text": "Schwerhörigkeit beidseits",
-          "coding": [],
           "_text": {
             "extension": [
               {

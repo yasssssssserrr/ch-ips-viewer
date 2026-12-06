@@ -31,8 +31,7 @@
             "text": "2 spruzzi al bisogno",
             "asNeededBoolean": true,
             "route": {
-              "text": "per inalazione",
-              "coding": []
+              "text": "per inalazione"
             },
             "doseAndRate": [
               {
@@ -112,8 +111,7 @@
           {
             "manifestation": [
               {
-                "text": "Shock anafilattico",
-                "coding": []
+                "text": "Shock anafilattico"
               }
             ],
             "severity": "severe"
@@ -205,7 +203,6 @@
           "reference": "Patient/p1"
         },
         "date": "2026-03-14T09:30:00+01:00",
-        "author": [],
         "title": "Scheda di emergenza – Marco Esempio",
         "section": [
           {
