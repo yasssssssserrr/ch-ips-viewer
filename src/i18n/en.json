@@ -97,7 +97,7 @@
     "implants": "Implants",
     "noneCritical": "No allergy is marked as high criticality ({{count}} listed in total).",
     "noneActive": "None of the {{count}} entries is marked active.",
-    "moreMeds": "Further entries with another status: {{count}}. See the medication section.",
+    "moreMeds": "Further entries with another status: {{count}} (see the medication section).",
     "more": "More in the full list: {{count}}",
     "call": "Call {{name}}",
     "unnamed": "Unnamed contact"

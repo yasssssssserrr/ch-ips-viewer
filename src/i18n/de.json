@@ -97,7 +97,7 @@
     "implants": "Implantate",
     "noneCritical": "Keine Allergie ist als hoch kritisch markiert ({{count}} insgesamt aufgeführt).",
     "noneActive": "Keiner der {{count}} Einträge ist als aktiv markiert.",
-    "moreMeds": "Weitere Einträge mit anderem Status: {{count}}. Siehe Abschnitt Medikation.",
+    "moreMeds": "Weitere Einträge mit anderem Status: {{count}} (siehe Abschnitt Medikation).",
     "more": "Weitere in der vollständigen Liste: {{count}}",
     "call": "{{name}} anrufen",
     "unnamed": "Kontakt ohne Namen"

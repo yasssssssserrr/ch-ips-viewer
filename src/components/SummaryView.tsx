@@ -29,8 +29,7 @@ export function SummaryView({ summary }: { summary: PatientSummary }) {
           <ul className="flex gap-1 whitespace-nowrap lg:flex-col lg:whitespace-normal">
             {keys.map((k) => (
               <li key={k}>
-                <a href={`#section-${k}`} className={cn("flex items-center gap-2 rounded px-2 py-1 text-sm no-underline hover:bg-quiet", summary.sections[k].status !== "entries" && "text-muted")} onClick={(e) => { e.preventDefault(); document.getElementById(`section-${k}`)?.scrollIntoView({ behavior: "smooth", block: "start" }); }}>
-                  <span className={cn("size-1.5 shrink-0 rounded-full", summary.sections[k].status === "entries" ? "bg-accent" : "border border-line-strong")} aria-hidden="true" />
+                <a href={`#section-${k}`} className={cn("block rounded px-2 py-1 text-sm no-underline hover:bg-quiet", summary.sections[k].status !== "entries" && "text-muted")} onClick={(e) => { e.preventDefault(); document.getElementById(`section-${k}`)?.scrollIntoView({ behavior: "smooth", block: "start" }); }}>
                   {t(`sections.${k}`)}
                 </a>
               </li>

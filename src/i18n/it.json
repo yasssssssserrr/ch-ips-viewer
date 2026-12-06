@@ -97,7 +97,7 @@
     "implants": "Impianti",
     "noneCritical": "Nessuna allergia è contrassegnata con criticità alta ({{count}} in totale).",
     "noneActive": "Nessuna delle {{count}} voci è contrassegnata come attiva.",
-    "moreMeds": "Altre voci con un altro stato: {{count}}. Vedere la sezione Terapia.",
+    "moreMeds": "Altre voci con un altro stato: {{count}} (vedere la sezione Terapia).",
     "more": "Altre nell'elenco completo: {{count}}",
     "call": "Chiama {{name}}",
     "unnamed": "Contatto senza nome"
