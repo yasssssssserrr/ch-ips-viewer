@@ -5,6 +5,7 @@
   },
   "nav": {
     "viewer": "Summary",
+    "referrals": "Zuweisungen",
     "connect": "Server",
     "about": "Info",
     "skip": "Zum Inhalt springen",

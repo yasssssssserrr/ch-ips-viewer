@@ -46,6 +46,7 @@ export function Header() {
         </div>
         <nav aria-label="Main" className="flex gap-1">
           <NavLink to="/" end className={navClass}>{t("nav.viewer")}</NavLink>
+          <NavLink to="/referrals" className={navClass}>{t("nav.referrals")}</NavLink>
           <NavLink to="/connect" className={navClass}>{t("nav.connect")}</NavLink>
           <NavLink to="/about" className={navClass}>{t("nav.about")}</NavLink>
         </nav>
