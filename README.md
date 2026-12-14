@@ -38,6 +38,23 @@ Tested against the public SMART sandbox with synthetic data only:
 
 Never point this app at real patient data.
 
+## GP referrals (CH eTOC)
+
+The **Referrals** page is a small demo of a referral from a GP to a specialist:
+
+- The GP fills in a form, and the app builds a CH eTOC 3.0.1 document Bundle from it.
+- The Bundle is sent to a [fhir-isik-mii-validator](https://github.com/yasssssssserrr/fhir-isik-mii-validator) instance. Only a Bundle it reports as valid can be sent on. The "failing demo" preset leaves out the Placer Order ID to show a rejection (that one omission raises several errors).
+- "Sending" puts the referral in a specialist work queue in this browser's local storage. Nothing is transmitted to a recipient. The specialist can read the summary, accept and schedule.
+
+Validation needs your own validator, by default at `http://localhost:8080`, started with the app's origin allowed:
+
+```powershell
+$env:VALIDATOR_CORS_ALLOWED_ORIGINS = "http://localhost:5173"
+./mvnw spring-boot:run
+```
+
+The hosted validator demo does not allow other origins, so it cannot be used from here, and a browser may block the live demo from calling a validator on your machine. To try the whole flow, run this app locally too. The referral form and queue are in English only.
+
 ## Scope and limits
 
 - **Structural parse, not profile validation.** The viewer reads the FHIR structure and shows what is there. It does not check the data against CH EMR, CH IPS or any other profile. Profile validation is optional and external: enter the URL of a [fhir-isik-mii-validator](https://github.com/yasssssssserrr/fhir-isik-mii-validator) instance under the summary and click Validate. Only then is the Bundle sent to that URL (`POST /api/validate`) and the validator's report shown, untranslated, next to the view. The validator needs its CH IPS / CH EMR profile set (CH IPS 2.0.0, CH EMR 1.0.0-ballot) and must allow this page's origin through `VALIDATOR_CORS_ALLOWED_ORIGINS`. Checked end to end against a local validator. The examples are not profile-validated: it still reports what they leave out, for example a missing `Composition.author`, and the Italian example is broken on purpose.
