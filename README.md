@@ -2,6 +2,8 @@
 
 A SMART on FHIR web app that shows a Swiss emergency patient summary (CH EMR "Elektronischer Notfallpass", derived from CH IPS) from FHIR R4 data. It reads a Bundle you upload or a FHIR server you connect to, and displays what is in the data, in German, French, Italian or English.
 
+**[Live demo](https://yasssssssserrr.github.io/ch-ips-viewer/)** with synthetic examples. Do not load real patient data.
+
 | German, full record | French, explicit absence | Phone width (Italian) |
 |---|---|---|
 | ![German desktop view](docs/screenshots/desktop-de.png) | ![French view with absent data](docs/screenshots/desktop-fr-absent.png) | ![Italian phone view](docs/screenshots/mobile-it.png) |
