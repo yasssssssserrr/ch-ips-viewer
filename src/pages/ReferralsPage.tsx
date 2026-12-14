@@ -24,6 +24,9 @@ import { loadValidatorUrl, saveValidatorUrl, validateBundle, type ValidationResu
 
 type Tab = "gp" | "queue";
 
+// Public demo of fhir-isik-mii-validator: synthetic data only.
+const HOSTED_VALIDATOR_URL = "https://yptqctlpf66hmcpweakkzmdz2e0zrxqy.lambda-url.eu-north-1.on.aws";
+
 const STATUS_LABEL: Record<QueueStatus, string> = {
   received: "New",
   accepted: "Accepted",
@@ -34,7 +37,7 @@ const STATUS_LABEL: Record<QueueStatus, string> = {
 export function ReferralsPage() {
   const [tab, setTab] = useState<Tab>("gp");
   const [form, setForm] = useState<ReferralForm>(FAILING_DEMO_FORM);
-  const [validatorUrl, setValidatorUrl] = useState(() => loadValidatorUrl() || "http://localhost:8080");
+  const [validatorUrl, setValidatorUrl] = useState(() => loadValidatorUrl() || HOSTED_VALIDATOR_URL);
   const [busy, setBusy] = useState(false);
   const [validation, setValidation] = useState<ValidationResult>();
   const [validatedBundle, setValidatedBundle] = useState<Json>();
@@ -77,7 +80,8 @@ export function ReferralsPage() {
     setValidation(undefined);
     setValidatedBundle(undefined);
     setSentId(undefined);
-    saveValidatorUrl(validatorUrl);
+    // Not remembered: the summary page shares this setting and can hold uploaded files, so it stays opt-in.
+    if (validatorUrl !== HOSTED_VALIDATOR_URL) saveValidatorUrl(validatorUrl);
     const bundle = buildEtocReferralBundle(form);
     const res = await validateBundle(validatorUrl, bundle);
     if (mine !== ticket.current) return;
@@ -153,6 +157,9 @@ export function ReferralsPage() {
 
       {tab === "gp" && (
         <div className="space-y-5" role="tabpanel">
+          <p className="text-sm text-muted">
+            Validating sends the form to the validator below. The default is a public demo: enter synthetic data only. Its first check after a quiet period takes about a minute.
+          </p>
           <div className="flex flex-wrap items-end justify-between gap-3 rounded-lg border border-line bg-surface p-4">
             <label className="min-w-64 grow">
               <span className="block text-xs text-muted">CH eTOC Validator URL (fhir-isik-mii-validator)</span>

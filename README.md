@@ -46,14 +46,16 @@ The **Referrals** page is a small demo of a referral from a GP to a specialist:
 - The Bundle is sent to a [fhir-isik-mii-validator](https://github.com/yasssssssserrr/fhir-isik-mii-validator) instance. Only a Bundle it reports as valid can be sent on. The "failing demo" preset leaves out the Placer Order ID to show a rejection (that one omission raises several errors).
 - "Sending" puts the referral in a specialist work queue in this browser's local storage. Nothing is transmitted to a recipient. The specialist can read the summary, accept and schedule.
 
-Validation needs your own validator, by default at `http://localhost:8080`, started with the app's origin allowed:
+By default the page uses the [hosted validator demo](https://yptqctlpf66hmcpweakkzmdz2e0zrxqy.lambda-url.eu-north-1.on.aws/). It is public, so enter synthetic data only; the form is sent there when you click Validate. The first check after a quiet period takes about a minute. It accepts calls from the live demo, not from a copy running elsewhere.
+
+For a local copy of this app, run your own validator and enter its URL:
 
 ```powershell
 $env:VALIDATOR_CORS_ALLOWED_ORIGINS = "http://localhost:5173"
 ./mvnw spring-boot:run
 ```
 
-The hosted validator demo does not allow other origins, so it cannot be used from here, and a browser may block the live demo from calling a validator on your machine. To try the whole flow, run this app locally too. The referral form and queue are in English only.
+The referral form and queue are in English only.
 
 ## Scope and limits
 
