@@ -49,7 +49,7 @@ export function ConnectPage() {
   return (
     <div className="max-w-3xl space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight">{t("connect.title")}</h1>
+        <h1 className="text-2xl font-normal">{t("connect.title")}</h1>
         <p className="mt-1 text-muted">{t("connect.lead")}</p>
         <p className="mt-2 flex items-start gap-2 rounded-md absent px-3 py-2 text-sm"><ShieldCheck aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-muted" />{t("connect.notEpr")}</p>
       </div>

@@ -12,7 +12,7 @@ export function AboutPage() {
   const { t } = useTranslation();
   return (
     <article className="max-w-prose space-y-4">
-      <h1 className="text-2xl font-semibold tracking-tight">{t("about.title")}</h1>
+      <h1 className="text-2xl font-normal">{t("about.title")}</h1>
       <p>{t("about.what")}</p>
       <p className="rounded-md asserted px-3 py-2 font-medium">{t("about.never")}</p>
       <p>{t("about.scope")}</p>

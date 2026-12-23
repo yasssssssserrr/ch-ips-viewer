@@ -67,7 +67,7 @@ The referral form and queue are in English only.
 
 ## Stack
 
-React 19, TypeScript, Vite, Tailwind, Lucide, React Router, i18next, fhirclient, Vitest, Playwright. Architecture and decisions: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+React 19, TypeScript, Vite, Tailwind, Lucide, React Router, i18next, fhirclient, Vitest, Playwright. Architecture and decisions: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Visual design: [DESIGN.md](DESIGN.md).
 
 ## License
 

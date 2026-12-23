@@ -355,7 +355,7 @@ export function ReferralsPage() {
                   key={item.id}
                   type="button"
                   onClick={() => setSelectedId(item.id)}
-                  className={`w-full rounded-lg border p-3 text-left transition ${active ? "border-ink bg-surface shadow-xs" : "border-line bg-surface/60 hover:bg-surface"}`}
+                  className={`w-full rounded-lg border p-3 text-left transition ${active ? "border-accent bg-surface ring-1 ring-accent" : "border-line bg-surface hover:bg-quiet"}`}
                   data-testid={`queue-item-${item.id}`}
                 >
                   <div className="flex items-center justify-between gap-2">

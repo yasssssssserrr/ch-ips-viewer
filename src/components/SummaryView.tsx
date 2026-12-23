@@ -27,7 +27,7 @@ export function SummaryView({ summary }: { summary: PatientSummary }) {
       <ParseNotice summary={summary} />
       <ValidationPanel />
       <div className="lg:grid lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-8">
-        <nav aria-label={t("nav.sections")} className="sticky top-14 z-10 -mx-4 mb-3 overflow-x-auto border-b border-line bg-paper/95 px-4 py-2 backdrop-blur lg:top-20 lg:mx-0 lg:mb-0 lg:self-start lg:overflow-visible lg:border-b-0 lg:bg-transparent lg:px-0">
+        <nav aria-label={t("nav.sections")} className="sticky top-14 z-10 -mx-4 mb-3 overflow-x-auto border-b border-line bg-paper px-4 py-2 lg:top-20 lg:mx-0 lg:mb-0 lg:self-start lg:overflow-visible lg:border-b-0 lg:bg-transparent lg:px-0">
           <ul className="flex gap-1 whitespace-nowrap lg:flex-col lg:whitespace-normal">
             {keys.map((k) => (
               <li key={k}>

@@ -24,7 +24,7 @@ export function StartPanel() {
   return (
     <div className="grid gap-8 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight">{t("start.title")}</h1>
+        <h1 className="text-2xl font-normal">{t("start.title")}</h1>
         <p className="mt-1 max-w-prose text-muted">{t("start.lead")}</p>
         <div
           onDragOver={(e) => { e.preventDefault(); setOver(true); }}
