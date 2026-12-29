@@ -26,6 +26,11 @@
           "reference": "urn:uuid:00000000-0000-4000-8000-000000000001"
         },
         "date": "2026-03-14T09:30:00+01:00",
+        "author": [
+          {
+            "reference": "urn:uuid:00000000-0000-4000-8000-000000000005"
+          }
+        ],
         "title": "Dossier d'urgence – Claire Exemple",
         "section": [
           {
@@ -325,6 +330,22 @@
         "subject": {
           "reference": "urn:uuid:00000000-0000-4000-8000-000000000001"
         }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-8000-000000000005",
+      "resource": {
+        "resourceType": "Practitioner",
+        "id": "pra1",
+        "name": [
+          {
+            "use": "official",
+            "family": "Modèle",
+            "given": [
+              "Camille"
+            ]
+          }
+        ]
       }
     }
   ]

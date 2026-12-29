@@ -55,13 +55,13 @@ $env:VALIDATOR_CORS_ALLOWED_ORIGINS = "http://localhost:5173"
 ./mvnw spring-boot:run
 ```
 
-The referral form and queue are in English only.
+The referral form and queue follow the selected language. The validator's messages and the demo values in the form are not translated.
 
 ## Scope and limits
 
-- **Structural parse, not profile validation.** The viewer reads the FHIR structure and shows what is there. It does not check the data against CH EMR, CH IPS or any other profile. Profile validation is optional and external: enter the URL of a [fhir-isik-mii-validator](https://github.com/yasssssssserrr/fhir-isik-mii-validator) instance under the summary and click Validate. Only then is the Bundle sent to that URL (`POST /api/validate`) and the validator's report shown, untranslated, next to the view. The validator needs its CH IPS / CH EMR profile set (CH IPS 2.0.0, CH EMR 1.0.0-ballot) and must allow this page's origin through `VALIDATOR_CORS_ALLOWED_ORIGINS`. Checked end to end against a local validator. The examples are not profile-validated: it still reports what they leave out, for example a missing `Composition.author`, and the Italian example is broken on purpose.
+- **Structural parse, not profile validation.** The viewer reads the FHIR structure and shows what is there. It does not check the data against CH EMR, CH IPS or any other profile. Profile validation is optional and external: enter the URL of a [fhir-isik-mii-validator](https://github.com/yasssssssserrr/fhir-isik-mii-validator) instance under the summary and click Validate. Only then is the Bundle sent to that URL (`POST /api/validate`) and the validator's report shown, untranslated, next to the view. The validator needs its CH IPS / CH EMR profile set (CH IPS 2.0.0, CH EMR 1.0.0-ballot) and must allow this page's origin through `VALIDATOR_CORS_ALLOWED_ORIGINS`. Checked end to end against a local validator. The German and French examples pass it with no errors (warnings remain). The Italian example and the one without a Composition are broken on purpose and fail.
 - **No Swiss EPR connectivity.** Connecting to the electronic patient record (EPDG, IHE profiles) is out of scope. Only FHIR R4 and SMART are supported.
-- **Synthetic data only.** The examples are hand-written and not validated against the profiles.
+- **Synthetic data only.** The examples are hand-written. CI does not validate them against the profiles.
 - **Translations need review.** The French, Italian and German interface strings were drafted by machine and need review by native speakers before any real use.
 - Guide names and versions are pinned in [docs/IMPLEMENTATION-GUIDES.md](docs/IMPLEMENTATION-GUIDES.md).
 

@@ -1,4 +1,6 @@
 import { useMemo, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { useEnum } from "@/components/ItemRows";
 import { CircleAlert, CircleCheck, CircleX, Send, ShieldCheck, Stethoscope, UserRoundPlus } from "lucide-react";
 import { EmergencyOverview } from "@/components/EmergencyOverview";
 import { PatientBanner } from "@/components/PatientBanner";
@@ -27,14 +29,9 @@ type Tab = "gp" | "queue";
 // Public demo of fhir-isik-mii-validator: synthetic data only.
 const HOSTED_VALIDATOR_URL = "https://yptqctlpf66hmcpweakkzmdz2e0zrxqy.lambda-url.eu-north-1.on.aws";
 
-const STATUS_LABEL: Record<QueueStatus, string> = {
-  received: "New",
-  accepted: "Accepted",
-  scheduled: "Scheduled",
-};
-
-// shortcut: referral workflow chrome is English-only (embedded patient summary follows i18n); localize if shipped beyond the demo.
 export function ReferralsPage() {
+  const { t } = useTranslation();
+  const en = useEnum();
   const [tab, setTab] = useState<Tab>("gp");
   const [form, setForm] = useState<ReferralForm>(FAILING_DEMO_FORM);
   const [validatorUrl, setValidatorUrl] = useState(() => loadValidatorUrl() || HOSTED_VALIDATOR_URL);
@@ -124,12 +121,12 @@ export function ReferralsPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4">
         <div>
-          <h1 className="text-xl font-semibold">CH eTOC Referrals</h1>
+          <h1 className="text-xl font-semibold">{t("referrals.title")}</h1>
           <p className="text-sm text-muted">
-            Create a synthetic CH eTOC referral, validate it against the bundled CH eTOC 3.0.1 profiles, and open it in the specialist work queue.
+            {t("referrals.lead")}
           </p>
         </div>
-        <div className="flex gap-2" role="tablist" aria-label="Referral workflow">
+        <div className="flex gap-2" role="tablist" aria-label={t("referrals.tabsLabel")}>
           <Button
             variant={tab === "gp" ? "primary" : "outline"}
             size="sm"
@@ -139,7 +136,7 @@ export function ReferralsPage() {
             data-testid="tab-gp"
           >
             <UserRoundPlus aria-hidden="true" className="size-4" />
-            GP: New Referral
+            {t("referrals.tabGp")}
           </Button>
           <Button
             variant={tab === "queue" ? "primary" : "outline"}
@@ -150,7 +147,7 @@ export function ReferralsPage() {
             data-testid="tab-queue"
           >
             <Stethoscope aria-hidden="true" className="size-4" />
-            Specialist Queue ({queue.length})
+            {t("referrals.tabQueue", { count: queue.length })}
           </Button>
         </div>
       </div>
@@ -158,11 +155,11 @@ export function ReferralsPage() {
       {tab === "gp" && (
         <div className="space-y-5" role="tabpanel">
           <p className="text-sm text-muted">
-            Validating sends the form to the validator below. The default is a public demo: enter synthetic data only. Its first check after a quiet period takes about a minute.
+            {t("referrals.sendsNote")}
           </p>
           <div className="flex flex-wrap items-end justify-between gap-3 rounded-lg border border-line bg-surface p-4">
             <label className="min-w-64 grow">
-              <span className="block text-xs text-muted">CH eTOC Validator URL (fhir-isik-mii-validator)</span>
+              <span className="block text-xs text-muted">{t("referrals.validatorUrl")}</span>
               <input
                 type="url"
                 value={validatorUrl}
@@ -173,10 +170,10 @@ export function ReferralsPage() {
             </label>
             <div className="flex flex-wrap gap-2">
               <Button variant="outline" size="sm" onClick={() => loadPreset(FAILING_DEMO_FORM)} data-testid="preset-failing">
-                Load failing demo (missing Placer Order ID)
+                {t("referrals.presetFailing")}
               </Button>
               <Button variant="outline" size="sm" onClick={() => loadPreset(VALID_DEMO_FORM)} data-testid="preset-valid">
-                Load valid template
+                {t("referrals.presetValid")}
               </Button>
             </div>
           </div>
@@ -186,52 +183,52 @@ export function ReferralsPage() {
             onSubmit={(e) => { e.preventDefault(); void runValidation(); }}
           >
             <label>
-              <span className="block text-xs text-muted">Patient given name</span>
+              <span className="block text-xs text-muted">{t("referrals.patientGiven")}</span>
               <input className={inputCls} value={form.patientGiven} onChange={(e) => setField("patientGiven", e.target.value)} />
             </label>
             <label>
-              <span className="block text-xs text-muted">Patient family name</span>
+              <span className="block text-xs text-muted">{t("referrals.patientFamily")}</span>
               <input className={inputCls} value={form.patientFamily} onChange={(e) => setField("patientFamily", e.target.value)} />
             </label>
             <label>
-              <span className="block text-xs text-muted">Birth date</span>
+              <span className="block text-xs text-muted">{t("referrals.birthDate")}</span>
               <input type="date" className={inputCls} value={form.patientBirthDate} onChange={(e) => setField("patientBirthDate", e.target.value)} />
             </label>
             <label>
-              <span className="block text-xs text-muted">Gender</span>
+              <span className="block text-xs text-muted">{t("referrals.gender")}</span>
               <select className={inputCls} value={form.patientGender} onChange={(e) => setField("patientGender", e.target.value as ReferralForm["patientGender"])}>
-                <option value="female">female</option>
-                <option value="male">male</option>
-                <option value="other">other</option>
-                <option value="unknown">unknown</option>
+                <option value="female">{en("female")}</option>
+                <option value="male">{en("male")}</option>
+                <option value="other">{en("other")}</option>
+                <option value="unknown">{en("unknown")}</option>
               </select>
             </label>
 
             <label>
-              <span className="block text-xs text-muted">Referring GP</span>
+              <span className="block text-xs text-muted">{t("referrals.referringGp")}</span>
               <input className={inputCls} value={form.gpName} onChange={(e) => setField("gpName", e.target.value)} />
             </label>
             <label>
-              <span className="block text-xs text-muted">GP Practice</span>
+              <span className="block text-xs text-muted">{t("referrals.gpPractice")}</span>
               <input className={inputCls} value={form.gpClinic} onChange={(e) => setField("gpClinic", e.target.value)} />
             </label>
 
             <label>
-              <span className="block text-xs text-muted">Receiving Specialist</span>
+              <span className="block text-xs text-muted">{t("referrals.specialist")}</span>
               <input className={inputCls} value={form.specialistName} onChange={(e) => setField("specialistName", e.target.value)} />
             </label>
             <label>
-              <span className="block text-xs text-muted">Receiving Clinic / Department</span>
+              <span className="block text-xs text-muted">{t("referrals.specialistOrg")}</span>
               <input className={inputCls} value={form.specialistOrg} onChange={(e) => setField("specialistOrg", e.target.value)} />
             </label>
 
             <label className="sm:col-span-2">
               <span className="flex items-center gap-2 text-xs text-muted">
-                <span>Placer Order ID (ServiceRequest.identifier:placerOrderIdentifier — required by CH eTOC)</span>
-                {placerIdFlagged && <Badge variant="accent" data-testid="placer-id-flagged">Flagged by validator</Badge>}
+                <span>{t("referrals.placerId")}</span>
+                {placerIdFlagged && <Badge variant="accent" data-testid="placer-id-flagged">{t("referrals.flagged")}</Badge>}
               </span>
               <input
-                className={placerIdFlagged ? "mt-1 w-full rounded-md border-2 border-red-600 bg-surface px-2.5 py-1.5 font-mono text-sm" : `${inputCls} mt-1 font-mono`}
+                className={placerIdFlagged ? "mt-1 w-full rounded-md border-2 border-critical bg-surface px-2.5 py-1.5 font-mono text-sm" : `${inputCls} mt-1 font-mono`}
                 placeholder="e.g. REF-2026-001"
                 value={form.placerOrderId}
                 onChange={(e) => setField("placerOrderId", e.target.value)}
@@ -240,10 +237,10 @@ export function ReferralsPage() {
             </label>
 
             <label className="sm:col-span-2">
-              <span className="block text-xs text-muted">Requested Service (ServiceRequest.code)</span>
+              <span className="block text-xs text-muted">{t("referrals.requestedService")}</span>
               <input
                 className={`${inputCls} mt-1`}
-                placeholder="e.g. Cardiology evaluation for exertional chest pain"
+                placeholder={t("referrals.serviceExample")}
                 value={form.serviceRequestText}
                 onChange={(e) => setField("serviceRequestText", e.target.value)}
                 data-testid="input-service-request"
@@ -251,42 +248,42 @@ export function ReferralsPage() {
             </label>
 
             <label>
-              <span className="block text-xs text-muted">Clinical Reason (ServiceRequest.reasonCode)</span>
+              <span className="block text-xs text-muted">{t("referrals.reason")}</span>
               <input className={inputCls} value={form.reasonText} onChange={(e) => setField("reasonText", e.target.value)} />
             </label>
             <label>
-              <span className="block text-xs text-muted">Priority</span>
+              <span className="block text-xs text-muted">{t("referrals.priority")}</span>
               <select className={inputCls} value={form.priority} onChange={(e) => setField("priority", e.target.value as ReferralPriority)}>
-                <option value="routine">routine</option>
-                <option value="urgent">urgent</option>
-                <option value="asap">asap</option>
-                <option value="stat">stat</option>
+                <option value="routine">{t("referrals.routine")}</option>
+                <option value="urgent">{t("referrals.urgent")}</option>
+                <option value="asap">{t("referrals.asap")}</option>
+                <option value="stat">{t("referrals.stat")}</option>
               </select>
             </label>
 
             <label>
-              <span className="block text-xs text-muted">Primary Diagnosis (Condition)</span>
+              <span className="block text-xs text-muted">{t("referrals.diagnosis")}</span>
               <input className={inputCls} value={form.primaryDiagnosis} onChange={(e) => setField("primaryDiagnosis", e.target.value)} />
             </label>
             <label>
-              <span className="block text-xs text-muted">Allergy (AllergyIntolerance)</span>
+              <span className="block text-xs text-muted">{t("referrals.allergy")}</span>
               <input className={inputCls} value={form.allergyText} onChange={(e) => setField("allergyText", e.target.value)} />
             </label>
 
             <label className="sm:col-span-2">
-              <span className="block text-xs text-muted">Current Medication (MedicationStatement)</span>
+              <span className="block text-xs text-muted">{t("referrals.medication")}</span>
               <input className={inputCls} value={form.medicationText} onChange={(e) => setField("medicationText", e.target.value)} />
             </label>
 
             <label className="sm:col-span-2">
-              <span className="block text-xs text-muted">Clinical Note</span>
+              <span className="block text-xs text-muted">{t("referrals.note")}</span>
               <textarea rows={2} className={inputCls} value={form.note} onChange={(e) => setField("note", e.target.value)} />
             </label>
 
             <div className="flex flex-wrap items-center gap-3 sm:col-span-2">
               <Button type="submit" disabled={busy || !validatorUrl.trim()} data-testid="btn-validate">
                 <ShieldCheck aria-hidden="true" className="size-4" />
-                {busy ? "Validating…" : "Validate against CH eTOC"}
+                {busy ? t("referrals.validating") : t("referrals.validate")}
               </Button>
               <Button
                 type="button"
@@ -296,7 +293,7 @@ export function ReferralsPage() {
                 data-testid="btn-send"
               >
                 <Send aria-hidden="true" className="size-4" />
-                {sentId ? "Sent" : "Send to Specialist Queue"}
+                {sentId ? t("referrals.sent") : t("referrals.send")}
               </Button>
             </div>
           </form>
@@ -304,17 +301,17 @@ export function ReferralsPage() {
           {validation && !validation.ok && (
             <div role="alert" className="flex items-start gap-2 rounded-lg border border-line-strong bg-surface p-4 text-sm">
               <CircleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
-              <span>Validator request failed ({validation.error}): {validation.detail ?? "Make sure fhir-isik-mii-validator is running with CORS enabled."}</span>
+              <span>{t(`validation.error.${validation.error}`, { detail: validation.detail ?? "" })}</span>
             </div>
           )}
 
           {report && (
             <section className="rounded-lg border border-line bg-surface p-4 text-sm" data-testid="referral-validation-report">
               <p className="flex items-center gap-2 font-medium">
-                {report.valid ? <CircleCheck aria-hidden="true" className="size-4 text-emerald-700" /> : <CircleX aria-hidden="true" className="size-4 text-red-700" />}
-                <span>{report.valid ? "Valid CH eTOC Document Bundle" : "CH eTOC Validation Failed"}</span>
+                {report.valid ? <CircleCheck aria-hidden="true" className="size-4" /> : <CircleX aria-hidden="true" className="size-4 text-critical" />}
+                <span>{report.valid ? t("referrals.valid") : t("referrals.invalid")}</span>
                 <span className="font-normal text-muted">
-                  ({(report.counts.error ?? 0) + (report.counts.fatal ?? 0)} errors, {report.counts.warning ?? 0} warnings)
+                  ({t("validation.counts", { errors: (report.counts.error ?? 0) + (report.counts.fatal ?? 0), warnings: report.counts.warning ?? 0, info: report.counts.information ?? 0 })})
                 </span>
               </p>
               {report.issues.filter((i) => i.severity === "error" || i.severity === "fatal").length > 0 && (
@@ -322,7 +319,7 @@ export function ReferralsPage() {
                   {report.issues
                     .filter((i) => i.severity === "error" || i.severity === "fatal")
                     .map((i, idx) => (
-                      <li key={idx} className="text-red-800">
+                      <li key={idx} className="text-critical">
                         <span className="font-medium">{i.severity}</span>
                         {i.path && <span className="font-mono text-xs text-muted"> · {i.path}</span>}
                         <div>{i.message}</div>
@@ -334,10 +331,10 @@ export function ReferralsPage() {
           )}
 
           {sentId && (
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-emerald-700/40 bg-emerald-50/50 p-4 text-sm" data-testid="sent-banner">
-              <span>Referral validated and delivered to the Specialist Work Queue.</span>
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-accent bg-accent-soft p-4 text-sm" data-testid="sent-banner">
+              <span>{t("referrals.sentBanner")}</span>
               <Button size="sm" onClick={() => setTab("queue")} data-testid="btn-open-queue">
-                Open Specialist Queue
+                {t("referrals.openQueue")}
               </Button>
             </div>
           )}
@@ -346,7 +343,7 @@ export function ReferralsPage() {
 
       {tab === "queue" && (
         <div className="grid gap-6 lg:grid-cols-[20rem_minmax(0,1fr)]" role="tabpanel">
-          <aside className="space-y-2" aria-label="Incoming referrals">
+          <aside className="space-y-2" aria-label={t("referrals.incoming")}>
             {queue.map((item) => {
               const meta = extractReferralMeta(item.bundle);
               const active = selected?.id === item.id;
@@ -360,11 +357,11 @@ export function ReferralsPage() {
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-medium">{meta.patientName}</span>
-                    <Badge variant={item.status === "received" ? "accent" : "neutral"}>{STATUS_LABEL[item.status]}</Badge>
+                    <Badge variant={item.status === "received" ? "accent" : "neutral"}>{t(`referrals.${item.status}`)}</Badge>
                   </div>
                   <p className="mt-1 line-clamp-2 text-sm text-ink">{meta.serviceRequestText}</p>
                   <p className="mt-1 text-xs text-muted">
-                    {meta.priority.toUpperCase()} · {meta.gpLabel}
+                    {t(`referrals.${meta.priority}`).toUpperCase()} · {meta.gpLabel}
                   </p>
                 </button>
               );
@@ -378,27 +375,27 @@ export function ReferralsPage() {
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
                       <h2 className="text-lg font-semibold">{selectedMeta.serviceRequestText}</h2>
-                      <Badge variant="accent">{selectedMeta.priority.toUpperCase()}</Badge>
-                      {selected.report?.valid && <Badge variant="neutral">CH eTOC Valid</Badge>}
+                      <Badge variant="accent">{t(`referrals.${selectedMeta.priority}`).toUpperCase()}</Badge>
+                      {selected.report?.valid && <Badge variant="neutral">{t("referrals.etocValid")}</Badge>}
                     </div>
                     <p className="mt-1 text-sm text-muted">
-                      From <span className="text-ink">{selectedMeta.gpLabel}</span> → <span className="text-ink">{selectedMeta.specialistLabel}</span>
+                      {t("referrals.from")} <span className="text-ink">{selectedMeta.gpLabel}</span> → <span className="text-ink">{selectedMeta.specialistLabel}</span>
                     </p>
                   </div>
                   <div className="flex gap-2">
                     <Button size="sm" variant={selected.status === "accepted" ? "primary" : "outline"} onClick={() => setItemStatus(selected.id, "accepted")}>
-                      Accept
+                      {t("referrals.accept")}
                     </Button>
                     <Button size="sm" variant={selected.status === "scheduled" ? "primary" : "outline"} onClick={() => setItemStatus(selected.id, "scheduled")}>
-                      Schedule
+                      {t("referrals.schedule")}
                     </Button>
                   </div>
                 </div>
                 {selectedMeta.reasonText && (
-                  <p className="text-sm"><span className="font-medium">Reason:</span> {selectedMeta.reasonText}</p>
+                  <p className="text-sm"><span className="font-medium">{t("referrals.reasonLabel")}</span> {selectedMeta.reasonText}</p>
                 )}
                 {selectedMeta.note && (
-                  <p className="text-sm text-muted"><span className="font-medium text-ink">GP Note:</span> {selectedMeta.note}</p>
+                  <p className="text-sm text-muted"><span className="font-medium text-ink">{t("referrals.gpNote")}</span> {selectedMeta.note}</p>
                 )}
               </section>
 

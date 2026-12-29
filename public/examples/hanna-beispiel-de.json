@@ -2312,6 +2312,18 @@
           ]
         },
         "status": "current",
+        "category": [
+          {
+            "text": "Patientenverfügung",
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "371538006",
+                "display": "Advance directive report"
+              }
+            ]
+          }
+        ],
         "type": {
           "text": "Patientenverfügung",
           "_text": {

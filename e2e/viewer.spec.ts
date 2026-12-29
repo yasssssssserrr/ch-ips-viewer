@@ -77,3 +77,10 @@ test("optional validator: nothing is sent until the user clicks, then the report
   await expect(page.getByTestId("validation-report")).toContainText("Patient.name missing");
   expect(posted).toBe(1);
 });
+
+test("referrals page follows the selected language", async ({ page }) => {
+  await page.getByTestId("language-select").selectOption("fr");
+  await page.goto("/index.html#/referrals");
+  await expect(page.getByRole("heading", { name: "Demandes CH eTOC" })).toBeVisible();
+  await expect(page.getByTestId("btn-validate")).toHaveText("Valider selon CH eTOC");
+});
